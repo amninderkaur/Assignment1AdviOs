@@ -28,49 +28,76 @@ struct FormView: View {
 
     var body: some View {
         Form{
-            HStack{
-                Image(systemName: "person")
-                    .foregroundColor(.blue)
-                TextField("Full Name", text: $name)
-            }
-            HStack {
-                Image(systemName: "house")
-                    .foregroundColor(.blue)
-                TextField("Address", text: $address)
-            }
-            HStack {
-                Image(systemName: "envelope")
-                    .foregroundColor(.blue)
-                TextField("Email", text: $email)
-            }
-            HStack {
-                Image(systemName: "calendar")
-                    .foregroundColor(.blue)
-                Text("Age")
-                Spacer()
-                Stepper("\(age)", value: $age, in: 1...120)
-            }
-            Section(header: Text("Choose Your Avatar")) {
-                ForEach(avatarOptions, id: \.symbol) {
-                    option in
-                    HStack {
-                        Image(systemName: option.symbol)
-                            .font(.system(size: 36))
+            Section {
+                
+                HStack {
+                    Spacer()
+                    VStack(spacing: 8) {
+                        Image(systemName: "person.crop.circle.fill.badge.plus")
+                            .font(.system(size: 50))
                             .foregroundColor(.blue)
-                            .frame(width: 50)
-                        Text(option.label).font(.body)
-                        Spacer()
-                        
-                        if selectAvatar == option.symbol {
-                            Image(systemName: "checkmark.circle.fill")
-                                .foregroundColor(.green)
-                        }
-                    }.contentShape(Rectangle())
-                        .onTapGesture{
-                            selectAvatar = option.symbol
-                        }
+                        Text("New Profile")
+                            .font(.title2)
+                            .fontWeight(.semibold)
+                        Text("Fill in all fields below")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(.vertical, 10)
+            }
+            Section(header:
+                Label("Personal Information", systemImage: "person.fill")
+                    .foregroundColor(.blue)
+            ) {
+                
+                
+                HStack{
+                    Image(systemName: "person")
+                        .foregroundColor(.blue)
+                    TextField("Full Name", text: $name)
+                }
+                HStack {
+                    Image(systemName: "house")
+                        .foregroundColor(.blue)
+                    TextField("Address", text: $address)
+                }
+                HStack {
+                    Image(systemName: "envelope")
+                        .foregroundColor(.blue)
+                    TextField("Email", text: $email)
+                }
+                HStack {
+                    Image(systemName: "calendar")
+                        .foregroundColor(.blue)
+                    Text("Age")
+                    Spacer()
+                    Stepper("\(age)", value: $age, in: 1...120)
                 }
             }
+                Section(header: Text("Choose Your Avatar")) {
+                    ForEach(avatarOptions, id: \.symbol) {
+                        option in
+                        HStack {
+                            Image(systemName: option.symbol)
+                                .font(.system(size: 36))
+                                .foregroundColor(.blue)
+                                .frame(width: 50)
+                            Text(option.label).font(.body)
+                            Spacer()
+                            
+                            if selectAvatar == option.symbol {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundColor(.green)
+                            }
+                        }.contentShape(Rectangle())
+                            .onTapGesture{
+                                selectAvatar = option.symbol
+                            }
+                    }
+                }
+            
             Section {
                 Button(action: submitForm){
                     HStack {

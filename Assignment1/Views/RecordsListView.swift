@@ -40,29 +40,47 @@ struct RecordsListView: View {
                     List {
                         ForEach(people) { person in
                             HStack(spacing: 14) {
-
-                                Image(systemName: person.avatar ?? "person.circle.fill")
-                                    .font(.system(size: 38))
-                                    .foregroundColor(.blue)
-
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(person.name ?? "Unknown").font(.headline)
-                                    Text(person.email ?? "").font(.subheadline).foregroundColor(.secondary)
-                                    Text(person.address ?? "").font(.caption)
-                                        .foregroundColor(.secondary).lineLimit(1)
+                                ZStack {
+                                    Circle()
+                                        .fill(LinearGradient(
+                                            colors: [.blue, .purple],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        ))
+                                        .frame(width: 55, height: 55)
+                                    Image(systemName: person.avatar ?? "person.circle.fill")
+                                        .font(.system(size: 26))
+                                        .foregroundColor(.white)
                                 }
-
+                                
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(person.name ?? "Unknown")
+                                        .font(.headline)
+                                        .foregroundColor(.primary)
+                                    Text(person.email ?? "")
+                                        .font(.subheadline)
+                                        .foregroundColor(.secondary)
+                                    Text(person.address ?? "")
+                                        .font(.caption)
+                                        .foregroundColor(.secondary)
+                                        .lineLimit(1)
+                                }
+                                
                                 Spacer()
+                                
+                                
                                 Text("Age \(person.age)")
                                     .font(.caption)
-                                    .padding(.horizontal, 8).padding(.vertical, 4)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 4)
                                     .background(Color.blue.opacity(0.12))
                                     .cornerRadius(8)
                                     .foregroundColor(.blue)
                             }
-                            .padding(.vertical, 4)
+                            .padding(.vertical, 6)
                         }
                         .onDelete(perform: deletePerson)
+                        
                     }
                 }
             }
