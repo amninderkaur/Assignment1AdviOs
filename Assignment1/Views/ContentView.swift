@@ -9,105 +9,74 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 0) {
-
-                    ZStack {
-                        LinearGradient(
-                            colors: [Color.blue, Color.purple],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                        .frame(height: 220)
-
-                        VStack(spacing: 12) {
-                            Image(systemName: "person.3.fill")
-                                .font(.system(size: 60))
-                                .foregroundColor(.white)
-                            Text("Profile Manager")
-                                .font(.largeTitle)
-                                .fontWeight(.bold)
-                                .foregroundColor(.white)
-                            Text("Powered by Core Data")
-                                .font(.subheadline)
-                                .foregroundColor(.white.opacity(0.8))
-                        }
-                    }
-                    .cornerRadius(20)
-                    .padding(.horizontal)
-                    .padding(.top, 20)
-
-                   
-                    VStack(spacing: 16) {
-
-                        
-                        NavigationLink(destination: FormView()) {
-                            HStack {
-                                Image(systemName: "person.crop.circle.badge.plus")
-                                    .font(.title2)
-                                VStack(alignment: .leading) {
-                                    Text("Add New Profile")
-                                        .font(.headline)
-                                    Text("Fill in the form to save a profile")
-                                        .font(.caption)
-                                        .opacity(0.85)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                            }
-                            .foregroundColor(.white)
-                            .padding()
-                            .background(
-                                LinearGradient(colors: [.blue, .cyan],
-                                    startPoint: .leading, endPoint: .trailing)
-                            )
-                            .cornerRadius(14)
-                            .shadow(color: .blue.opacity(0.3), radius: 6, x: 0, y: 4)
-                        }
-
-                        
-                        NavigationLink(destination: RecordsListView()) {
-                            HStack {
-                                Image(systemName: "list.bullet.rectangle.portrait")
-                                    .font(.title2)
-                                VStack(alignment: .leading) {
-                                    Text("View All Profiles")
-                                        .font(.headline)
-                                    Text("Browse and delete saved profiles")
-                                        .font(.caption)
-                                        .opacity(0.85)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right")
-                            }
-                            .foregroundColor(.white)
-                            .padding()
-                            .background(
-                                LinearGradient(colors: [.green, .teal],
-                                    startPoint: .leading, endPoint: .trailing)
-                            )
-                            .cornerRadius(14)
-                            .shadow(color: .green.opacity(0.3), radius: 6, x: 0, y: 4)
-                        }
-                    }
-                    .padding()
-
+        NavigationView {
+            ZStack {
+                Image("background")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: UIScreen.main.bounds.width,
+                               height: UIScreen.main.bounds.height)
+                        .clipped()
+                        .ignoresSafeArea()
+                        .opacity(0.15)
+                
+                VStack(spacing: 30) {
+                    
                     Spacer()
 
-                    Text("Assignment 1 Core Data App by Amninder")
-                        .font(.caption2)
+                    Image(systemName: "person.3.fill")
+                        .font(.system(size: 70))
+                        .foregroundColor(.blue)
+                        .padding(.top, 60)
+
+                    Text("Profile Manager")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+
+                    Text("Core Data Assignment By Amninder")
+                        .font(.subheadline)
                         .foregroundColor(.secondary)
-                        .padding(.bottom, 20)
+
+                    Divider().padding(.horizontal, 40)
+
+                    NavigationLink(destination: FormView()) {
+                        HStack {
+                            Image(systemName: "person.crop.circle.badge.plus")
+                                .font(.title2)
+                            Text("Add New Profile")
+                                .font(.headline)
+                        }
+                        .foregroundColor(.white)
+                        .padding()
+                        .background(Color.blue)
+                        .cornerRadius(12)
+                        .padding(.horizontal, 40)
+                    }
+                    NavigationLink(destination: RecordsListView()) {
+                        HStack {
+                            Image(systemName: "list.bullet.rectangle.portrait")
+                                .font(.title2)
+                            Text("View All Profiles")
+                                .font(.headline)
+                        }
+                        .foregroundColor(.white)
+                        .padding()
+                        .background(Color.green)
+                        .cornerRadius(12)
+                        .padding(.horizontal, 40)
+                    }
+                    Spacer()
                 }
             }
-            .navigationTitle("Home")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationViewStyle(StackNavigationViewStyle())
         }
     }
 }
 
-
 #Preview {
     ContentView()
+        .environment(
+            \.managedObjectContext,
+            PersistenceController.shared.container.viewContext
+        )
 }
